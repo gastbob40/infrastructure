@@ -2,17 +2,18 @@
 
 set -e
 
+# Glacier Deep Archive facture une durée minimale de stockage de 180 jours.
 AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID_GLACIER AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY_GLACIER aws s3api put-bucket-lifecycle-configuration --bucket "$AWS_BUCKET_GLACIER" --region "$AWS_REGION_GLACIER" --lifecycle-configuration '{
   "Rules": [
     {
-      "ID": "DeleteBackupsAfter1Year",
+      "ID": "DeleteBackupsAfter180Days",
       "Status": "Enabled",
       "Prefix": "",
       "Expiration": {
-        "Days": 365
+        "Days": 180
       },
       "NoncurrentVersionExpiration": {
-        "NoncurrentDays": 365
+        "NoncurrentDays": 180
       }
     }
   ]
@@ -60,4 +61,4 @@ for BUCKET in $BUCKETS; do
   rm -rf "$LOCAL_BUCKET_DIR" "$LOCAL_ZIP"
 done
 
-echo "🎉 Sauvegarde complète vers AWS Glacier Deep Archive avec rétention automatique de 1 an !"
+echo "🎉 Sauvegarde complète vers AWS Glacier Deep Archive avec rétention automatique de 180 jours !"
