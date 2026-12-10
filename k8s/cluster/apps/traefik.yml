@@ -12,7 +12,7 @@ spec:
   source:
     repoURL: https://traefik.github.io/charts
     chart: traefik
-    targetRevision: 43.0.0
+    targetRevision: 43.2.0
     helm:
       skipCrds: true
       values: |
