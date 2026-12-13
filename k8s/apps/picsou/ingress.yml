@@ -1,0 +1,29 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: "picsou"
+  namespace: "picsou"
+  annotations:
+    cert-manager.io/cluster-issuer: default-issuer
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    cert-manager.io/revision-history-limit: "1"
+
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: "finance.gastbob40.com"
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: "picsou"
+                port:
+                  number: 10000
+
+  tls:
+    - hosts:
+        - "finance.gastbob40.com"
+      secretName: "picsou-tls"
