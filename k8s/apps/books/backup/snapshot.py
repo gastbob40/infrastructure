@@ -31,7 +31,11 @@ def inventory(roots):
 
         for directory, dirs, names in os.walk(root, onerror=fail):
             dirs[:] = sorted(d for d in dirs if not (
-                label == "config" and (d.startswith("backup-before-") or d in {"thumbnails", ".cache"})
+                label == "config" and (
+                    d in {"thumbnails", ".cache"}
+                    or d.startswith("backup-before-")
+                    or (Path(directory) == root and d.startswith("backup-"))
+                )
             ))
             if any((Path(directory) / name).is_symlink() for name in dirs):
                 raise RuntimeError(f"Unsupported directory symlink: {directory}")

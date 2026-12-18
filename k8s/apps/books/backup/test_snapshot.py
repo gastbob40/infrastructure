@@ -42,6 +42,16 @@ class SnapshotTests(unittest.TestCase):
             directory.mkdir()
             (directory / "excluded").write_text("excluded")
 
+    def test_working_databases_only_skipped_at_config_root(self):
+        for root in self.roots.values():
+            directory = root / "backup-test"
+            directory.mkdir()
+            (directory / "metadata.db").write_bytes(b"SQLite format 3\x00")
+        _, databases = snapshot.inventory(self.roots)
+        self.assertNotIn("config/backup-test/metadata.db", databases)
+        for label in ("library", "ingest"):
+            self.assertIn(f"{label}/backup-test/metadata.db", databases)
+
     def test_wal_restore_and_exclusions(self):
         archive = self.root / "snapshot.tar.gz"
         self.assertEqual(snapshot.create_archive(self.roots, archive)["books"], 1)

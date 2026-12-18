@@ -14,8 +14,10 @@ Les volumes sources sont montés en lecture seule. Les bases SQLite sont copiée
 avec l'API de sauvegarde, qui inclut les transactions validées présentes dans le
 WAL. Une modification des bases ou fichiers pendant la copie provoque une
 nouvelle tentative ; après trois essais, le job échoue sans envoyer la copie.
-Les anciennes sauvegardes de travail, miniatures, caches et fichiers temporaires
-SQLite sont exclus. Les références aux miniatures sont effacées dans la copie
+Les dossiers de travail `backup-*` à la racine de la configuration sont exclus,
+ainsi que les dossiers `backup-before-*` à toute profondeur dans la configuration,
+les miniatures, les caches et les fichiers temporaires SQLite.
+Les références aux miniatures sont effacées dans la copie
 de la base, afin qu'elles puissent être recréées après restauration.
 
 Chaque archive contient un manifeste SHA-256 de ses fichiers. Avant l'envoi,
