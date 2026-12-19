@@ -25,7 +25,7 @@ const services = definitions.map(([name, port, targetPort, transport], index) =>
       [annotation + 'service.serverstransport']: transport + '@file',
     } : {},
   },
-  // Deliberately selectorless, like the external Home Assistant Service.
+  // Deliberately selectorless to exercise manually managed EndpointSlices.
   spec: { type: 'ClusterIP', clusterIP: '10.43.0.' + (10 + index), ports: [{ name: port === 443 ? 'https' : 'http', port, targetPort, protocol: 'TCP' }] },
 }));
 const hosts = ['plain', 'auth', 'vault', 'argo', 'vault-bad-name', 'vault-untrusted', 'upload'];
