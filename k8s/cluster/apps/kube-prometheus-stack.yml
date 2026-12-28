@@ -12,6 +12,19 @@ spec:
   type: Opaque
 
 ---
+apiVersion: ricoberger.de/v1alpha1
+kind: VaultSecret
+metadata:
+  name: grafana-admin
+  namespace: monitoring
+spec:
+  path: k8s/grafana/admin
+  keys:
+    - admin-user
+    - admin-password
+  type: Opaque
+
+---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -39,6 +52,9 @@ spec:
     helm:
       values: |
         prometheus:
+          prometheusSpec:
+            retention: 5d
+            retentionSize: 3GB
             storageSpec:
               volumeClaimTemplate:
                 spec:
@@ -46,12 +62,14 @@ spec:
                   accessModes: ["ReadWriteOnce"]
                   resources:
                     requests:
-                      storage: 5Gi
+                      storage: 5G
         prometheus-node-exporter:
           hostNetwork: false
           service:
             hostPort: false
         grafana:
+          admin:
+            existingSecret: grafana-admin
           revisionHistoryLimit: 0
           dnsConfig:
             options:
