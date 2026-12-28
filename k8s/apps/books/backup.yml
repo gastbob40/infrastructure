@@ -34,7 +34,7 @@ spec:
           restartPolicy: Never
           initContainers:
             - name: snapshot
-              image: crocodilestick/calibre-web-automated:v4.0.8
+              image: crocodilestick/calibre-web-automated:v5.0.0
               command: [/app/calibre/calibre-debug, -e, /scripts/snapshot.py]
               env:
                 - name: PYTHONDONTWRITEBYTECODE
