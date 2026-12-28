@@ -30,16 +30,6 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["k8s/cluster/apps/flaresolverr.yml"],
-      "matchStrings": [
-        "\\n +values: *\\|[-+]?\\s+image:\\s+tag: +[\"']?(?<currentValue>v\\d+\\.\\d+\\.\\d+)[\"']? *(?:#|\\r?\\n|$)"
-      ],
-      "depNameTemplate": "ghcr.io/flaresolverr/flaresolverr",
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "docker"
-    },
-    {
-      "customType": "regex",
       "managerFilePatterns": ["k8s/cluster/apps/vault.yml"],
       "matchStrings": [
         "\\n +server:\\s+image:\\s+tag: +[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']? *(?:#|\\r?\\n|$)"

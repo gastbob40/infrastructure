@@ -31,11 +31,8 @@ HelloFresh was validated from the cluster with a fresh session and Temurin
 Red Hat 17.0.10 image received a 403; the runtime is a possible factor, not a
 proven sole cause. The backend Dockerfile pins the tested Temurin image digest.
 
-Publish and roll out that backend version before syncing these configuration
-changes: they remove the obsolete `FLARESOLVERR_URL` and the temporary network
-permission for FlareSolverr to use the proxy. The shared FlareSolverr deployment
-itself is retained for other consumers. Verify backend health after rollout;
-do not use delivery-update endpoints as authentication smoke tests.
+After a rollout, verify backend health and use a read-only subscription request
+to check HelloFresh authentication. Delivery-update endpoints change orders.
 
 To restore direct HelloFresh access, set `hellofresh.proxy-address=none`.
 For Chronodrive, set its two `proxy-address` properties to `none`. Commit and
