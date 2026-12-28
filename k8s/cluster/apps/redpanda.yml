@@ -45,6 +45,8 @@ metadata:
   namespace: redpanda
   annotations:
     cert-manager.io/cluster-issuer: default-issuer
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     traefik.ingress.kubernetes.io/router.middlewares: oauth-errors@file,oauth-auth@file
     cert-manager.io/revision-history-limit: "1"

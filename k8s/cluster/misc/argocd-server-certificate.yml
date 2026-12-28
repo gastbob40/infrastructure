@@ -6,6 +6,9 @@ metadata:
   namespace: argocd
 spec:
   secretName: argocd-server-tls
+  privateKey:
+    algorithm: ECDSA
+    size: 384
   dnsNames:
     - argocd.k8s.gastbob40.com
   issuerRef:

@@ -6,6 +6,8 @@ metadata:
   namespace: "books"
   annotations:
     cert-manager.io/cluster-issuer: default-issuer
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     cert-manager.io/revision-history-limit: "1"
 
