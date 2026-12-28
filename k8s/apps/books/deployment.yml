@@ -31,6 +31,8 @@ spec:
               value: '1000'
             - name: TZ
               value: Europe/Paris
+            - name: CWA_WEB_WORKERS
+              value: "2"
           ports:
             - name: http
               containerPort: 8083
@@ -42,18 +44,28 @@ spec:
               mountPath: /calibre-library
             - name: ingest
               mountPath: /cwa-book-ingest
-          # L'init s6 + calibre met un moment à répondre au premier démarrage
+          # Le démarrage et la vivacité du serveur ne dépendent pas de SQLite.
           startupProbe:
             httpGet:
-              path: /
+              path: /health/live
               port: http
+            timeoutSeconds: 5
             periodSeconds: 10
             failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            timeoutSeconds: 5
+            periodSeconds: 30
+            failureThreshold: 6
+          # Ne servir le trafic que lorsque la bibliothèque est accessible.
           readinessProbe:
             httpGet:
-              path: /
+              path: /health
               port: http
-            periodSeconds: 30
+            timeoutSeconds: 5
+            periodSeconds: 10
           resources:
             requests:
               cpu: 100m
