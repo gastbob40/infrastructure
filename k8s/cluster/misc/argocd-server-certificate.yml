@@ -6,6 +6,9 @@ metadata:
   namespace: argocd
 spec:
   secretName: argocd-server-tls
+  secretTemplate:
+    labels:
+      app.kubernetes.io/part-of: argocd
   privateKey:
     algorithm: ECDSA
     size: 384
