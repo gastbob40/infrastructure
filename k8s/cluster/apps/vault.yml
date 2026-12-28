@@ -17,6 +17,8 @@ spec:
         injector:
           enabled: false
         server:
+          image:
+            tag: "2.2.3"
           service:
             annotations:
               traefik.ingress.kubernetes.io/service.serversscheme: https
