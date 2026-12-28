@@ -8,7 +8,6 @@ spec:
   path: k8s/authentik
   keys:
     - secret_key
-    - bootstrap_password
     - smtp_password
   type: Opaque
 
@@ -45,8 +44,6 @@ spec:
 
         # Authentik server configuration
         authentik:
-          bootstrap_email: "gastbob40@gmail.com"
-          bootstrap_password: "admin123"
           # Database configuration
           postgresql:
             host: "infra-main-cluster.postgres.svc.cluster.local"
@@ -57,7 +54,8 @@ spec:
             host: "authentik-redis-master"
             port: 6379
           # External URL
-          url: "https://auth.gastbob40.com"
+          web:
+            base_url: "https://auth.gastbob40.com"
 
         # Server deployment configuration
         server:
