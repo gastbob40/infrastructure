@@ -18,5 +18,39 @@
       "/kustomization\\.ya?ml$/"
     ]
   },
-  "commitMessage": "k8s: apps: upgrade {{depName}} to {{newVersion}}"
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["k8s/cluster/argocd-deployment/kustomization.yml"],
+      "matchStrings": [
+        "(?:^|\\n) *- +[\"']?https://raw\\.githubusercontent\\.com/argoproj/argo-cd/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/manifests/install\\.yaml[\"']? *(?:#|\\r?\\n|$)"
+      ],
+      "depNameTemplate": "argoproj/argo-cd",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["k8s/cluster/apps/flaresolverr.yml"],
+      "matchStrings": [
+        "\\n +values: *\\|[-+]?\\s+image:\\s+tag: +[\"']?(?<currentValue>v\\d+\\.\\d+\\.\\d+)[\"']? *(?:#|\\r?\\n|$)"
+      ],
+      "depNameTemplate": "ghcr.io/flaresolverr/flaresolverr",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["k8s/cluster/apps/vault.yml"],
+      "matchStrings": [
+        "\\n +server:\\s+image:\\s+tag: +[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']? *(?:#|\\r?\\n|$)"
+      ],
+      "depNameTemplate": "hashicorp/vault",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    }
+  ],
+  "commitMessagePrefix": "k8s: apps:",
+  "commitMessageAction": "upgrade",
+  "commitMessageTopic": "{{depName}}",
+  "commitMessageExtra": "to {{newVersion}}"
 }
