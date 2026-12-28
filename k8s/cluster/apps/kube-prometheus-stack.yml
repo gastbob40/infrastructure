@@ -70,6 +70,8 @@ spec:
         grafana:
           admin:
             existingSecret: grafana-admin
+          sidecar:
+            useUniqueHealthPorts: true
           revisionHistoryLimit: 0
           dnsConfig:
             options:
